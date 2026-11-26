@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roberto Manuel Rodriguez Luna | Estudiante de IA & Desarrollador Python</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter y Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            darkBg: '#090d16',
+                            darkCard: '#111827',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.7);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-brand-darkBg dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+
+    <!-- Fondos ambientales decorativos -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-600/15 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/15 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2.5s;"></div>
+    </div>
+
+    <!-- Barra de Navegación Fija (Glassmorphism) -->
+    <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-white/85 dark:bg-brand-darkBg/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo / Iniciales -->
+            <a href="#acerca" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-heading font-bold text-sm shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    RRL
+                </div>
+                <span class="font-heading font-bold text-lg tracking-tight">Roberto<span class="text-indigo-600 dark:text-cyan-400">.ai</span></span>
+            </a>
+
+            <!-- Navegación Desktop -->
+            <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+                <a href="#acerca" data-section="acerca" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all text-indigo-600 dark:text-cyan-400 bg-indigo-50 dark:bg-indigo-500/10">Acerca de mí</a>
+                <a href="#experiencia" data-section="experiencia" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all">Experiencia</a>
+                <a href="#proyectos" data-section="proyectos" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all">Proyectos</a>
+                <a href="#contactame" data-section="contactame" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all">Contáctame</a>
+            </nav>
+
+            <!-- Controles de Acción -->
+            <div class="flex items-center gap-2">
+                <button onclick="openAIChat('¿Cuál es el perfil profesional y académico de Roberto?')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-sm shadow-indigo-500/25 transition-all cursor-pointer">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Asistente IA</span>
+                </button>
+
+                <!-- Botón Dark/Light Mode -->
+                <button id="theme-toggle" aria-label="Cambiar tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-indigo-600"></i>
+                </button>
+
+                <!-- Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-brand-darkBg/95 backdrop-blur-lg px-4 pt-2 pb-4 space-y-1">
+            <a href="#acerca" data-section="acerca" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-indigo-600 dark:text-cyan-400 bg-indigo-50 dark:bg-indigo-500/10">Acerca de mí</a>
+            <a href="#experiencia" data-section="experiencia" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300">Experiencia</a>
+            <a href="#proyectos" data-section="proyectos" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300">Proyectos</a>
+            <a href="#contactame" data-section="contactame" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300">Contáctame</a>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-24 space-y-28">
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 1: ACERCA DE MÍ                                   -->
+        <!-- ========================================================= -->
+        <section id="acerca" class="scroll-mt-24 pt-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Columna Izquierda: Presentación y Métricas -->
+                <div class="lg:col-span-7 space-y-6 reveal active">
+                    <!-- Tarjeta Superior con Foto de Perfil Interactiva -->
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                        <div class="relative group w-24 h-24 sm:w-28 sm:h-28 shrink-0">
+                            <div class="w-full h-full rounded-3xl p-1 bg-gradient-to-tr from-indigo-600 via-purple-500 to-cyan-400 shadow-lg shadow-indigo-500/25">
+                                <img id="profile-avatar-img" src="https://placehold.co/300x300/1e1b4b/38bdf8?text=RRL" onerror="this.src='https://placehold.co/300x300/1e1b4b/38bdf8?text=RRL'" alt="Foto de perfil de Roberto Manuel Rodriguez Luna" class="w-full h-full object-cover rounded-[20px] bg-slate-900">
+                            </div>
+                            <label for="profile-photo-upload" title="Subir o cambiar foto de perfil" class="absolute -bottom-2 -right-2 w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md flex items-center justify-center cursor-pointer transition-transform hover:scale-105 border-2 border-white dark:border-brand-darkBg">
+                                <i data-lucide="camera" class="w-4 h-4"></i>
+                            </label>
+                            <input type="file" id="profile-photo-upload" accept="image/*" class="hidden">
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 dark:bg-cyan-500/10 border border-indigo-500/20 dark:border-cyan-500/20 text-indigo-700 dark:text-cyan-300 text-xs font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                                19 años • Tijuana, Baja California, México • Disponible para proyectos
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label for="profile-photo-upload" class="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-cyan-400 hover:underline cursor-pointer">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    <span>Subir / cambiar mi foto de perfil</span>
+                                </label>
+                                <button id="reset-photo-btn" onclick="resetProfilePhoto()" class="hidden text-xs text-slate-400 hover:text-rose-400 transition-colors cursor-pointer">
+                                    • Restablecer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                        Hola, soy <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 bg-clip-text text-transparent">Roberto Manuel Rodriguez Luna</span>
+                    </h1>
+
+                    <h2 class="text-lg sm:text-2xl font-medium text-slate-600 dark:text-slate-300">
+                        Estudiante de Ingeniería en Inteligencia Artificial & Desarrollador Python / Lua
+                    </h2>
+
+                    <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
+                        Tengo 19 años y vivo en <strong>Tijuana, Baja California, México</strong>. Con la preparatoria concluida, actualmente curso la universidad en la carrera de <strong>Inteligencia Artificial</strong>. Cuento con <strong>3 meses de experiencia programando en Python</strong>, conocimientos de scripting en <strong>Lua</strong>, dominio fluido de <strong>inglés (hablado y escrito)</strong> y utilizo <strong>Visual Studio Code</strong> como mi entorno de desarrollo principal.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <button onclick="openAIChat()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                            <i data-lucide="bot" class="w-4 h-4"></i>
+                            <span>Pregúntale a mi IA</span>
+                        </button>
+
+                        <button onclick="descargarCV()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-cyan-400 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4 text-indigo-600 dark:text-cyan-400"></i>
+                            <span>Descargar CV</span>
+                        </button>
+
+                        <a href="mailto:l26212425@tectijuana.edu.mx" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl font-semibold text-sm bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-cyan-400 transition-all transform hover:-translate-y-0.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-indigo-600 dark:text-cyan-400"></i>
+                            <span>l26212425@tectijuana.edu.mx</span>
+                        </a>
+
+                        <a href="https://wa.me/526645698096" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl font-semibold text-sm bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-400 transition-all transform hover:-translate-y-0.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-emerald-500"></i>
+                            <span>664 569 8096</span>
+                        </a>
+
+                        <a href="https://instagram.com/robex456" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl font-semibold text-sm bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:border-pink-500 dark:hover:border-pink-400 transition-all transform hover:-translate-y-0.5">
+                            <i data-lucide="instagram" class="w-4 h-4 text-pink-500"></i>
+                            <span>@robex456</span>
+                        </a>
+
+                        <a href="#proyectos" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl font-semibold text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">
+                            <span>Ver Proyectos (4)</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Tarjetas de Métricas Clave -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                        <div class="p-3.5 rounded-2xl bg-white/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
+                            <div class="font-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-white">3 Meses</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Exp. en Python</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
+                            <div class="font-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Bilingüe</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Español / Inglés Fluido</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/70 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
+                            <div class="font-heading text-lg sm:text-xl font-bold text-indigo-600 dark:text-cyan-400">IA</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Carrera Universitaria</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Matriz Interactiva de Habilidades -->
+                <div class="lg:col-span-5 reveal active">
+                    <div class="p-6 rounded-3xl bg-white/80 dark:bg-slate-900/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/5 dark:shadow-black/30 space-y-5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Habilidades & Stack</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Filtra por categoría técnica o idioma</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-2xl bg-indigo-500/10 dark:bg-cyan-500/10 flex items-center justify-center text-indigo-600 dark:text-cyan-400">
+                                <i data-lucide="cpu" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Botones Filtro Habilidades -->
+                        <div class="flex flex-wrap gap-1.5" id="skills-filter-group">
+                            <button data-skill-cat="all" class="skill-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition-all cursor-pointer">Todas</button>
+                            <button data-skill-cat="lenguajes" class="skill-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer">Lenguajes</button>
+                            <button data-skill-cat="herramientas" class="skill-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer">Herramientas & Entorno</button>
+                            <button data-skill-cat="idiomas" class="skill-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer">Idiomas</button>
+                        </div>
+
+                        <!-- Lista Dinámica de Habilidades -->
+                        <div id="skills-container" class="space-y-3">
+                            <!-- Renderizado con JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 2: EXPERIENCIA Y FORMACIÓN ACADÉMICA              -->
+        <!-- ========================================================= -->
+        <section id="experiencia" class="scroll-mt-24 reveal">
+            <div class="max-w-3xl mb-10">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400 mb-2">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                    <span>Trayectoria Académica & Desarrollo</span>
+                </div>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                    Experiencia y Educación
+                </h2>
+                <p class="mt-2 text-slate-600 dark:text-slate-400">
+                    Mi evolución académica en Inteligencia Artificial y experiencia práctica construyendo soluciones en Python.
+                </p>
+            </div>
+
+            <!-- Línea de Tiempo Vertical -->
+            <div class="relative border-l-2 border-indigo-500/30 dark:border-cyan-500/30 ml-3 sm:ml-6 space-y-8 pl-6 sm:pl-10">
+                
+                <!-- Item 1: Universidad -->
+                <div class="relative group">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 dark:bg-cyan-400 ring-4 ring-white dark:ring-brand-darkBg transition-transform group-hover:scale-125"></span>
+                    <div class="p-6 rounded-3xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 dark:hover:border-cyan-500/50 transition-all shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                En curso • Universidad en Tijuana, Baja California, México
+                            </span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Actualidad</span>
+                        </div>
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">
+                                    Estudiante Universitario — Ingeniería en Inteligencia Artificial
+                                </h3>
+                                <p class="text-sm font-medium text-indigo-600 dark:text-cyan-400 mb-3">
+                                    TecNM / Instituto Tecnológico de Tijuana • Ciencia de Datos, Algoritmos e IA
+                                </p>
+                            </div>
+                            <button onclick="toggleTimelineDetails(this)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-600 hover:text-white transition-colors shrink-0 cursor-pointer">
+                                Ocultar detalles
+                            </button>
+                        </div>
+                        <ul class="timeline-details space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 dark:text-cyan-400 shrink-0 mt-0.5"></i>
+                                <span>Desarrollo de bases sólidas en lógica computacional, estructuras de datos, algoritmos y matemáticas aplicadas a la Inteligencia Artificial.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 dark:text-cyan-400 shrink-0 mt-0.5"></i>
+                                <span>Comprensión de documentación técnica especializada en inglés gracias a mi dominio fluido del idioma (hablado y escrito).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 2: Experiencia en Python -->
+                <div class="relative group">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 dark:bg-indigo-400 ring-4 ring-white dark:ring-brand-darkBg transition-transform group-hover:scale-125"></span>
+                    <div class="p-6 rounded-3xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 dark:hover:border-cyan-500/50 transition-all shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 border border-indigo-500/20">
+                                3 Meses de Experiencia
+                            </span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Python • Lua • Visual Studio Code</span>
+                        </div>
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">
+                                    Desarrollador Python Independiente & Proyectos Prácticos
+                                </h3>
+                                <p class="text-sm font-medium text-indigo-600 dark:text-cyan-400 mb-3">
+                                    Entorno de trabajo principal: Visual Studio Code
+                                </p>
+                            </div>
+                            <button onclick="toggleTimelineDetails(this)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-600 hover:text-white transition-colors shrink-0 cursor-pointer">
+                                Ocultar detalles
+                            </button>
+                        </div>
+                        <ul class="timeline-details space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 dark:text-cyan-400 shrink-0 mt-0.5"></i>
+                                <span>Consumo e integración de APIs REST externas en Python (como PokéAPI), implementando manejo de excepciones de red (<code class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">HTTPError</code>, <code class="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">URLError</code>) y arquitectura modular.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 dark:text-cyan-400 shrink-0 mt-0.5"></i>
+                                <span>Procesamiento de cadenas de texto, diccionarios anidados y automatización de reglas de negocio (como el cálculo estandarizado del RFC mexicano).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 dark:text-cyan-400 shrink-0 mt-0.5"></i>
+                                <span>Programación adicional en Lua para scripting lógico y depuración eficiente dentro de Visual Studio Code.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 3: Preparatoria -->
+                <div class="relative group">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-brand-darkBg transition-transform group-hover:scale-125"></span>
+                    <div class="p-6 rounded-3xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 dark:hover:border-cyan-500/50 transition-all shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-500/10 text-slate-600 dark:text-slate-300 border border-slate-500/20">
+                                Completada • México
+                            </span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Educación Media Superior</span>
+                        </div>
+                        <div class="flex items-start justify-between gap-4">
+                            <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">
+                                Preparatoria Concluida
+                            </h3>
+                            <button onclick="toggleTimelineDetails(this)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-600 hover:text-white transition-colors shrink-0 cursor-pointer">
+                                Ocultar detalles
+                            </button>
+                        </div>
+                        <p class="timeline-details text-sm text-slate-600 dark:text-slate-400 mt-2">
+                            Estudios de nivel medio superior finalizados satisfactoriamente en México, consolidando habilidades analíticas, matemáticas y bilingües (español/inglés) previas al ingreso universitario en Inteligencia Artificial.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 3: PROYECTOS DESTACADOS (CON CÓDIGO REAL Y DEMOS) -->
+        <!-- ========================================================= -->
+        <section id="proyectos" class="scroll-mt-24 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400 mb-2">
+                        <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                        <span>Código Real en Python & Simuladores Web</span>
+                    </div>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                        Proyectos Destacados
+                    </h2>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-2xl">
+                        Explora mis proyectos desarrollados en Python. Haz clic en <strong>"Ver Código y Probar Demo"</strong> para inspeccionar mi código fuente real y probar cada herramienta directamente en tu navegador.
+                    </p>
+                </div>
+
+                <!-- Filtros de Proyectos -->
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button data-filter="all" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm cursor-pointer">Todos (4)</button>
+                    <button data-filter="apis" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 cursor-pointer">APIs & Datos</button>
+                    <button data-filter="utilidades" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 cursor-pointer">Utilidades & Cotizadores</button>
+                </div>
+            </div>
+
+            <!-- Grid de Proyectos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+                
+                <!-- TARJETA PROYECTO 1: MENU POKEMON API -->
+                <article data-category="apis" class="project-card group rounded-3xl bg-white/85 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-indigo-500/60 dark:hover:border-cyan-500/60 transition-all duration-300 shadow-lg shadow-slate-900/5 dark:shadow-black/30 flex flex-col">
+                    <!-- Banner visual SVG generado -->
+                    <div class="relative h-48 bg-gradient-to-br from-rose-600 via-indigo-700 to-slate-900 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between z-10">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/40 text-cyan-300 backdrop-blur-md border border-white/10">
+                                POKEMON2.py
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white backdrop-blur-md">
+                                PokéAPI • CLI
+                            </span>
+                        </div>
+                        <!-- Pokéball decorativa SVG -->
+                        <svg class="absolute -right-8 -bottom-8 w-44 h-44 text-white/10 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="8"/>
+                            <line x1="5" y1="50" x2="95" y2="50" stroke="currentColor" stroke-width="8"/>
+                            <circle cx="50" cy="50" r="14" fill="currentColor"/>
+                        </svg>
+                        <div class="z-10">
+                            <h3 class="font-heading text-2xl font-extrabold text-white">Menú Pokémon API (Pokédex CLI)</h3>
+                            <p class="text-xs text-rose-100/90 mt-1">Consulta en tiempo real de estadísticas, tipos y debilidades elementales</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Aplicación interactiva de consola en Python que consulta la <strong>PokéAPI</strong> por nombre o número de Pokédex. Incluye manejo robusto de excepciones HTTP/URL (<code class="text-xs font-mono text-indigo-600 dark:text-cyan-400">HTTPError</code>, <code class="text-xs font-mono text-indigo-600 dark:text-cyan-400">URLError</code>) y un menú de 8 opciones para analizar tipos, ID, peso en kg, matriz de debilidades por diccionario, juegos y HP base.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-cyan-400">Python</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">PokéAPI REST</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">urllib.error</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Diccionarios</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <button onclick="openProjectModal('pokemon')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-sm cursor-pointer">
+                                <i data-lucide="terminal" class="w-4 h-4"></i>
+                                <span>Ver Código y Probar Demo</span>
+                            </button>
+                            <button onclick="openAIChat('Explícame cómo funciona el código de POKEMON2.py de Roberto')" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500 dark:text-cyan-400"></i>
+                                <span>Preguntar a IA</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TARJETA PROYECTO 2: GENERADOR RFC -->
+                <article data-category="utilidades" class="project-card group rounded-3xl bg-white/85 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-indigo-500/60 dark:hover:border-cyan-500/60 transition-all duration-300 shadow-lg shadow-slate-900/5 dark:shadow-black/30 flex flex-col">
+                    <!-- Banner visual SVG generado -->
+                    <div class="relative h-48 bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between z-10">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/40 text-emerald-300 backdrop-blur-md border border-white/10">
+                                RFC.py / RFC_2.py
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white backdrop-blur-md">
+                                México • Algoritmia
+                            </span>
+                        </div>
+                        <!-- Icono decorativo SVG -->
+                        <svg class="absolute -right-6 -bottom-6 w-40 h-40 text-white/10 group-hover:scale-110 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="16" rx="3"/>
+                            <line x1="7" y1="9" x2="17" y2="9"/>
+                            <line x1="7" y1="13" x2="13" y2="13"/>
+                            <line x1="7" y1="17" x2="11" y2="17"/>
+                        </svg>
+                        <div class="z-10">
+                            <h3 class="font-heading text-2xl font-extrabold text-white">Generador de RFC en Python</h3>
+                            <p class="text-xs text-emerald-100/90 mt-1">Cálculo automatizado de clave fiscal base mediante slicing de strings</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Programa desarrollado en Python para generar la clave base del <strong>Registro Federal de Contribuyentes (RFC)</strong> en México. Procesa y normaliza en mayúsculas los apellidos y nombres mediante indexación y slicing (<code class="text-xs font-mono text-indigo-600 dark:text-cyan-400">[0:2]</code>, <code class="text-xs font-mono text-indigo-600 dark:text-cyan-400">[2:]</code>) junto con la fecha de nacimiento en formato <code class="text-xs font-mono text-indigo-600 dark:text-cyan-400">AAMMDD</code>.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-cyan-400">Python</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">String Slicing</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">CLI</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">VS Code</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <button onclick="openProjectModal('rfc')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-sm cursor-pointer">
+                                <i data-lucide="terminal" class="w-4 h-4"></i>
+                                <span>Ver Código y Probar Demo</span>
+                            </button>
+                            <button onclick="openAIChat('Explícame cómo funciona el Generador de RFC (RFC.py) de Roberto')" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500 dark:text-cyan-400"></i>
+                                <span>Preguntar a IA</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TARJETA PROYECTO 3: COTIZADOR Y CLASIFICACION DE EQUIPOS -->
+                <article data-category="utilidades" class="project-card group rounded-3xl bg-white/85 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-indigo-500/60 dark:hover:border-cyan-500/60 transition-all duration-300 shadow-lg shadow-slate-900/5 dark:shadow-black/30 flex flex-col">
+                    <!-- Banner visual SVG generado -->
+                    <div class="relative h-48 bg-gradient-to-br from-amber-500 via-orange-600 to-slate-900 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between z-10">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/40 text-amber-200 backdrop-blur-md border border-white/10">
+                                Cotizador y Clasificacion.py
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white backdrop-blur-md">
+                                Deportes • Lógica
+                            </span>
+                        </div>
+                        <!-- Trofeo decorativo SVG -->
+                        <svg class="absolute -right-6 -bottom-6 w-40 h-40 text-white/10 group-hover:rotate-6 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                            <path d="M4 22h16"/>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                        </svg>
+                        <div class="z-10">
+                            <h3 class="font-heading text-2xl font-extrabold text-white">Cotizador y Clasificación de Equipos</h3>
+                            <p class="text-xs text-amber-100/90 mt-1">Cálculo de efectividad deportiva, pase a liguilla y descuentos en cuota</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Sistema en Python que evalúa el desempeño de equipos deportivos calculando puntos obtenidos, puntos máximos y <strong>porcentaje de efectividad</strong> (<code class="text-xs font-mono text-indigo-600 dark:text-cyan-400">round(Efectividad, 2)</code>). Determina clasificación a <strong>Liguilla (&ge;0.85)</strong> o <strong>Repechaje (&ge;0.70)</strong> y aplica descuentos automáticos sobre la cuota base ($1000) según categoría Estudiantil o Libre.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-cyan-400">Python</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Condicionales</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cálculo Métrico</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">VS Code</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <button onclick="openProjectModal('equipos')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-sm cursor-pointer">
+                                <i data-lucide="terminal" class="w-4 h-4"></i>
+                                <span>Ver Código y Probar Demo</span>
+                            </button>
+                            <button onclick="openAIChat('Explícame cómo funciona el Cotizador y Clasificación de Equipos en Python de Roberto')" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500 dark:text-cyan-400"></i>
+                                <span>Preguntar a IA</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TARJETA PROYECTO 4: CLASIFICADOR Y COTIZADOR DE AUTOMOVILES -->
+                <article data-category="utilidades" class="project-card group rounded-3xl bg-white/85 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-indigo-500/60 dark:hover:border-cyan-500/60 transition-all duration-300 shadow-lg shadow-slate-900/5 dark:shadow-black/30 flex flex-col">
+                    <!-- Banner visual SVG generado -->
+                    <div class="relative h-48 bg-gradient-to-br from-sky-600 via-blue-800 to-slate-900 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between z-10">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/40 text-sky-200 backdrop-blur-md border border-white/10">
+                                Automoviles.py
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white backdrop-blur-md">
+                                Tarifas • Reglas
+                            </span>
+                        </div>
+                        <!-- Auto decorativo SVG -->
+                        <svg class="absolute -right-6 -bottom-6 w-44 h-44 text-white/10 group-hover:translate-x-1 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                            <circle cx="7" cy="17" r="2"/>
+                            <path d="M9 17h6"/>
+                            <circle cx="17" cy="17" r="2"/>
+                        </svg>
+                        <div class="z-10">
+                            <h3 class="font-heading text-2xl font-extrabold text-white">Clasificador y Cotizador de Automóviles</h3>
+                            <p class="text-xs text-sky-100/90 mt-1">Evaluación multi-criterio por año de fabricación y peso vehicular en kg</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Evaluador lógico en Python construido con árboles de decisión (<code class="text-xs font-mono text-indigo-600 dark:text-cyan-400">if / elif</code>) que clasifica automóviles según antigüedad (<strong>Reciente &ge;2020</strong>, <strong>Intermedio &ge;2010</strong>, <strong>Antiguo &lt;2010</strong>) y peso en kilogramos (<strong>Liviano &lt;1000kg</strong>, <strong>Mediano &lt;1500kg</strong>, <strong>Pesado &gt;1500kg</strong>), asignando tarifas de $300 a $800.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-cyan-400">Python</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Árboles if/elif</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cotización</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">VS Code</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                            <button onclick="openProjectModal('automoviles')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-sm cursor-pointer">
+                                <i data-lucide="terminal" class="w-4 h-4"></i>
+                                <span>Ver Código y Probar Demo</span>
+                            </button>
+                            <button onclick="openAIChat('Explícame cómo funciona el Clasificador de Automóviles (Automoviles.py) de Roberto')" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500 dark:text-cyan-400"></i>
+                                <span>Preguntar a IA</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 4: CONTÁCTAME                                     -->
+        <!-- ========================================================= -->
+        <section id="contactame" class="scroll-mt-24 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Columna Información de Contacto -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400 mb-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Conectemos</span>
+                        </div>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                            Contáctame
+                        </h2>
+                        <p class="mt-3 text-slate-600 dark:text-slate-400 leading-relaxed">
+                            ¿Buscas colaborar en un proyecto de Python, Lua o Inteligencia Artificial, o tienes alguna oportunidad académica o profesional? Escríbeme directamente en español o inglés.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 flex items-center justify-center">
+                                    <i data-lucide="user" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Nombre Completo</div>
+                                    <div class="text-sm font-semibold text-slate-900 dark:text-white">Roberto Manuel Rodriguez Luna</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Ubicación & Idiomas</div>
+                                    <div class="text-sm font-semibold text-slate-900 dark:text-white">Tijuana, B.C., México • Español / Inglés Fluido</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Teléfono / WhatsApp</div>
+                                    <a href="tel:+526645698096" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">664 569 8096</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <a href="https://wa.me/526645698096" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white transition-colors">
+                                    WhatsApp
+                                </a>
+                                <button onclick="copiarTexto('6645698096', this)" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white dark:hover:bg-cyan-500 dark:hover:text-slate-950 transition-colors cursor-pointer">
+                                    Copiar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Instagram</div>
+                                    <a href="https://instagram.com/robex456" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-pink-500 transition-colors">@robex456</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <a href="https://instagram.com/robex456" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-semibold bg-pink-500/10 text-pink-600 dark:text-pink-400 hover:bg-pink-600 hover:text-white transition-colors">
+                                    Seguir
+                                </a>
+                                <button onclick="copiarTexto('@robex456', this)" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white dark:hover:bg-cyan-500 dark:hover:text-slate-950 transition-colors cursor-pointer">
+                                    Copiar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Correo Institucional / Gmail (TecNM Tijuana)</div>
+                                    <a href="mailto:l26212425@tectijuana.edu.mx" id="contact-email-text" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors truncate block">l26212425@tectijuana.edu.mx</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <a href="mailto:l26212425@tectijuana.edu.mx" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 hover:bg-indigo-600 hover:text-white transition-colors">
+                                    Enviar
+                                </a>
+                                <button onclick="copiarCorreo(this)" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white dark:hover:bg-cyan-500 dark:hover:text-slate-950 transition-colors cursor-pointer">
+                                    Copiar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Formulario Interactivo -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" novalidate class="p-6 sm:p-8 rounded-3xl bg-white/85 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/5 dark:shadow-black/30 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contact-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tu Nombre *</label>
+                                <input type="text" id="contact-name" required placeholder="Ej. Ana García" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-400 transition-all">
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tu Correo Electrónico *</label>
+                                <input type="email" id="contact-email" required placeholder="ana@ejemplo.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-400 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contact-subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Asunto</label>
+                            <select id="contact-subject" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-400 transition-all">
+                                <option value="proyecto">Colaboración en Proyecto Python / IA</option>
+                                <option value="practicas">Oportunidad de Prácticas / Junior Dev</option>
+                                <option value="consulta">Consulta General / Networking</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="contact-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Mensaje *</label>
+                                <span id="char-counter" class="text-xs font-mono text-slate-400">0 / 500</span>
+                            </div>
+                            <textarea id="contact-message" rows="4" maxlength="500" required placeholder="Cuéntame sobre tu idea, proyecto o propuesta..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-400 transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Caja de Notificación del Formulario -->
+                        <div id="form-feedback" class="hidden p-3.5 rounded-xl text-xs font-medium"></div>
+
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-500/25 transition-all cursor-pointer">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Enviar Mensaje</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 <strong>Roberto Manuel Rodriguez Luna</strong> • Tijuana, Baja California, México</p>
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <a href="mailto:l26212425@tectijuana.edu.mx" class="hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors font-medium">l26212425@tectijuana.edu.mx</a>
+                <span>•</span>
+                <a href="https://instagram.com/robex456" target="_blank" rel="noopener noreferrer" class="hover:text-pink-500 transition-colors font-medium">@robex456</a>
+                <span>•</span>
+                <a href="tel:+526645698096" class="hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors font-mono">664 569 8096</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL DETALLE DE PROYECTO (CÓDIGO REAL + SIMULADOR VIVO)  -->
+    <!-- ========================================================= -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Header Modal -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 flex items-center justify-center">
+                        <i data-lucide="code-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="modal-title" class="font-heading font-bold text-lg text-slate-900 dark:text-white">Título del Proyecto</h3>
+                        <p id="modal-subtitle" class="text-xs font-mono text-slate-500 dark:text-slate-400">archivo.py</p>
+                    </div>
+                </div>
+                <button onclick="closeProjectModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tabs: Simulador Interactivo vs Código Fuente Python -->
+            <div class="px-6 pt-3 border-b border-slate-200 dark:border-slate-800 flex gap-2 bg-slate-50/50 dark:bg-slate-950/40">
+                <button id="tab-demo-btn" onclick="switchModalTab('demo')" class="px-4 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 dark:border-cyan-400 text-indigo-600 dark:text-cyan-400 cursor-pointer">
+                    ▶ Probar Simulador en Vivo
+                </button>
+                <button id="tab-code-btn" onclick="switchModalTab('code')" class="px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer">
+                    &lt;/&gt; Ver Código Fuente Python
+                </button>
+            </div>
+
+            <!-- Contenido Dinámico del Modal -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-4">
+                <!-- Vista Simulador -->
+                <div id="modal-demo-view" class="space-y-4">
+                    <!-- Inyectado dinámicamente según proyecto -->
+                </div>
+
+                <!-- Vista Código Fuente -->
+                <div id="modal-code-view" class="hidden space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Código original escrito en Visual Studio Code:</span>
+                        <button onclick="copiarCodigoModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors cursor-pointer">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copiar Código</span>
+                        </button>
+                    </div>
+                    <pre class="p-4 rounded-2xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800"><code id="modal-code-block"></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- WIDGET FLOTANTE: ASISTENTE VIRTUAL CON IA (GEMINI API)    -->
+    <!-- ========================================================= -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Ventana de Chat IA -->
+        <div id="ai-chat-window" class="hidden mb-3 w-[92vw] sm:w-96 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex-col">
+            <!-- Header Chat -->
+            <div class="p-4 bg-gradient-to-r from-indigo-600 to-cyan-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-sm">Asistente IA de Roberto</h4>
+                        <p class="text-[11px] text-indigo-100">Bilingüe (ES/EN) • Powered by Gemini</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button onclick="toggleApiKeyInput()" title="Configurar Gemini API Key" class="p-1.5 rounded-lg hover:bg-white/20 transition-colors cursor-pointer">
+                        <i data-lucide="key" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="closeAIChat()" class="p-1.5 rounded-lg hover:bg-white/20 transition-colors cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Opcional API Key -->
+            <div id="api-key-panel" class="hidden p-3 bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-xs space-y-2">
+                <p class="text-slate-600 dark:text-slate-400">Opcional: Ingresa tu API Key de Google Gemini (funciona también en modo local inteligente sin clave):</p>
+                <div class="flex gap-1.5">
+                    <input type="password" id="gemini-api-key-input" placeholder="AIzaSy..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs">
+                    <button onclick="saveGeminiKey()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold cursor-pointer">Guardar</button>
+                </div>
+            </div>
+
+            <!-- Mensajes del Chat -->
+            <div id="ai-messages" class="p-4 h-72 overflow-y-auto space-y-3 text-xs sm:text-sm bg-slate-50/50 dark:bg-slate-950/30">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="p-3 rounded-2xl rounded-tl-none bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-sm">
+                        ¡Hola! Soy el asistente de IA de <strong>Roberto Manuel Rodriguez Luna</strong>. Pregúntame sobre su carrera en Inteligencia Artificial, su experiencia en Python y Lua, su nivel de inglés o sus proyectos (Pokédex API y Generador RFC).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chips de Preguntas Rápidas -->
+            <div class="px-3 py-2 border-t border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto bg-white dark:bg-slate-900">
+                <button onclick="sendQuickPrompt('¿Quién es Roberto, qué estudia y qué edad tiene?')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 hover:bg-indigo-100 cursor-pointer">🎓 Perfil y estudios</button>
+                <button onclick="sendQuickPrompt('Cuéntame sobre sus 4 proyectos en Python')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 hover:bg-indigo-100 cursor-pointer">🐍 4 Proyectos Python</button>
+                <button onclick="sendQuickPrompt('¿Cuál es su correo, teléfono, Instagram y ubicación?')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 hover:bg-indigo-100 cursor-pointer">📱 Contacto y redes</button>
+                <button onclick="sendQuickPrompt('¿Qué habilidades domina en programación e inglés?')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 hover:bg-indigo-100 cursor-pointer">💻 Habilidades e inglés</button>
+                <button onclick="sendQuickPrompt('Tell me about Roberto in English')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 hover:bg-indigo-100 cursor-pointer">🌎 English Bio</button>
+            </div>
+
+            <!-- Input del Chat -->
+            <form id="ai-chat-form" class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-2">
+                <input type="text" id="ai-input" placeholder="Escribe tu pregunta en español o inglés..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <button type="submit" class="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition-colors cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Botón Flotante -->
+        <button onclick="toggleAIChat()" aria-label="Abrir Asistente IA" class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white shadow-xl shadow-indigo-500/30 flex items-center justify-center transition-transform hover:scale-105 cursor-pointer">
+            <i data-lucide="message-square-code" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LÓGICA JAVASCRIPT Y DATOS DEL PORTAFOLIO                  -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. BASE DE CONOCIMIENTO CENTRAL DEL PORTAFOLIO
+        const PORTFOLIO_DATA = {
+            nombreCompleto: "Roberto Manuel Rodriguez Luna",
+            edad: 19,
+            ubicacion: "Tijuana, Baja California, México",
+            carrera: "Estudiante de Universidad en Inteligencia Artificial (TecNM / Instituto Tecnológico de Tijuana)",
+            educacionPrevia: "Preparatoria completada",
+            experienciaPython: "3 meses de experiencia programando en Python",
+            lenguajes: ["Python", "Lua"],
+            ide: "Visual Studio Code",
+            idiomas: ["Español (Nativo)", "Inglés (Fluido hablado y escrito)"],
+            telefono: "664 569 8096",
+            instagram: "@robex456",
+            instagramUrl: "https://instagram.com/robex456",
+            correo: "l26212425@tectijuana.edu.mx",
+            skills: [
+                { nombre: "Python", nivel: "3 meses de exp. • APIs, CLI, Lógica y Estructuras", porcentaje: 80, categoria: "lenguajes", badge: "Principal" },
+                { nombre: "Lua", nivel: "Scripting lógico y automatización", porcentaje: 75, categoria: "lenguajes", badge: "Scripting" },
+                { nombre: "Visual Studio Code", nivel: "IDE principal, depuración y flujo de trabajo", porcentaje: 92, categoria: "herramientas", badge: "IDE Favorito" },
+                { nombre: "Inglés (Hablado y Escrito)", nivel: "Comunicación fluida y lectura técnica", porcentaje: 95, categoria: "idiomas", badge: "Fluido" },
+                { nombre: "Consumo de APIs REST", nivel: "Integración HTTP/JSON y manejo de errores", porcentaje: 85, categoria: "herramientas", badge: "PokéAPI" }
+            ],
+            proyectos: {
+                pokemon: {
+                    titulo: "Menú Pokémon API (Pokédex CLI)",
+                    archivo: "POKEMON2.py",
+                    codigo: `from urllib.error import HTTPError, URLError
+
+from datos_pokemon import obtener_datos_pokemon
+
+tipos = {
+    "fire": ["water", "ground", "rock"],
+    "water": ["electric", "grass"],
+    "grass": ["fire", "ice", "poison", "flying", "bug"],
+    "electric": ["ground"],
+    "psychic": ["bug", "ghost", "dark"],
+    "fighting": ["flying", "psychic", "fairy"],
+    "normal": ["fighting"],
+    "flying": ["electric", "ice", "rock"],
+    "poison": ["ground", "psychic"],
+    "ground": ["water", "grass", "ice"],
+    "rock": ["water", "grass", "fighting", "ground", "steel"],
+    "bug": ["fire", "flying", "rock"],
+    "ghost": ["ghost", "dark"],
+    "dragon": ["ice", "dragon", "fairy"],
+    "ice": ["fire", "fighting", "rock", "steel"],
+    "steel": ["fire", "fighting", "ground"],
+    "dark": ["fighting", "bug", "fairy"],
+    "fairy": ["poison", "steel"]
+}
+
+while True:
+
+    identificador = input(
+        "\\nEscribe el nombre o numero de Pokedex del Pokemon: "
+    ).strip()
+
+    if not identificador:
+        print("Debes escribir un nombre o numero de Pokedex.")
+        continue
+
+    # Obtener datos del Pokemon
+    try:
+        datos_pokemon = obtener_datos_pokemon(identificador)
+
+    except HTTPError as error:
+        if error.code == 404:
+            print(f"No se encontro el Pokemon '{identificador}'.")
+        else:
+            print(f"PokéAPI respondio con un error HTTP: {error.code}.")
+        continue
+
+    except URLError as error:
+        print(f"No se pudo conectar con PokéAPI: {error.reason}.")
+        continue
+
+    # Obtener los tipos del Pokemon
+    mis_tipos = []
+
+    for elemento in datos_pokemon["types"]:
+        nombre_tipo = elemento["type"]["name"]
+        mis_tipos.append(nombre_tipo)
+
+    # Menu
+    while True:
+
+        print("\\n---------------- LA POKEDEX ----------------")
+        print(f"Pokemon: {datos_pokemon['name'].capitalize()}")
+        print("--------------------------------------------")
+
+        print("1. Saber los tipos del Pokemon")
+        print("2. Saber el ID Pokedex")
+        print("3. Saber el peso del Pokemon")
+        print("4. Saber las debilidades del Pokemon")
+        print("5. Saber en que juegos aparece")
+        print("6. Saber la salud del Pokemon")
+        print("7. Buscar otro Pokemon")
+        print("0. Salir")
+
+        num = input("\\nSelecciona una opcion: ")
+
+        # OPCION 1: TIPOS
+        if num == "1":
+
+            print(f"\\nTipos del Pokemon: {mis_tipos}")
+            input("Presiona cualquier tecla para continuar")
+
+        # OPCION 2: ID
+        elif num == "2":
+
+            print(f"\\nID Pokedex: #{datos_pokemon['id']}")
+            input("Presiona cualquier tecla para continuar")
+        # OPCION 3: PESO
+        elif num == "3":
+
+            peso = datos_pokemon["weight"] / 10
+            print(f"\\nPeso: {peso} kg")
+            input("Presiona cualquier tecla para continuar")
+        # OPCION 4: DEBILIDADES
+        elif num == "4":
+
+            print("\\nDebilidades del Pokemon:")
+
+            for nom1 in mis_tipos:
+
+                if nom1 in tipos:
+                    print(f"\\nContra el tipo {nom1}:")
+                    print(tipos[nom1])
+            input("Presiona cualquier tecla para continuar")
+        # OPCION 5: JUEGOS
+        elif num == "5":
+
+            print("\\nEste Pokemon aparece en los siguientes juegos:")
+
+            if datos_pokemon["game_indices"]:
+
+                for juego in datos_pokemon["game_indices"]:
+
+                    nombre_juego = juego["version"]["name"]
+                    print(nombre_juego)
+
+            else:
+                print("No hay juegos registrados.")
+
+        # OPCION 6: SALUD
+        elif num == "6":
+
+            for elemento in datos_pokemon["stats"]:
+
+                if elemento["stat"]["name"] == "hp":
+
+                    salud = elemento["base_stat"]
+                    print(f"\\nSalud: {salud} HP")
+
+        # OPCION 7: BUSCAR OTRO POKEMON
+        elif num == "7":
+
+            print("\\nBuscando otro Pokemon...")
+            break
+
+        # OPCION 0: SALIR
+        elif num == "0":
+
+            print("\\nSaliendo de la Pokedex...")
+            raise SystemExit
+
+        else:
+
+            print("\\nOpcion no valida. Intenta nuevamente.")`
+                },
+                rfc: {
+                    titulo: "Generador de RFC en Python",
+                    archivo: "RFC.py / RFC_2.py",
+                    codigo: `print("Ingresar Apellido Paterno")
+Paterno = str(input("")).upper()
+pa = Paterno[0:2]
+print(pa)
+
+print("")
+print("Ingresar Apellido Materno")
+Materno = str(input("")).upper()
+ma = Materno[0]
+print(ma)
+
+print("")
+print("Ingrese Sus Nombres")
+Nombres = str(input(""))
+nomb = Nombres[0]
+
+print(pa + ma + nomb)
+
+print("")
+print("Ingrese Año de nacimiento")
+año = str(input(""))
+dig = año[2:]
+print("")
+
+print("Ingrese digito del Mes de Nacimiento Agregue un 0 antes del del digito si solo es un digito.")
+mes = str(input(""))
+
+
+print("")
+print("Ingrese Dia de Nacimiento. Agregue un 0 antes del del digito si solo es un digito.")
+dia = str(input(""))
+
+print(pa + ma + nomb + dig + mes + dia)`
+                },
+                equipos: {
+                    titulo: "Cotizador y Clasificación de Equipos",
+                    archivo: "Cotizador y Clasificacion.py",
+                    codigo: `NombreEquipo =  str(input("Ingresar Nombre del Equipo"))
+PartidosGanados = int(input("Ingresar Cantidad de Partidos Ganados"))
+PartidosEmpatados = int(input("Ingresar Cantidad de Partidos Empatados"))
+PartidosPerdidos = int(input("Ingresar Cantidad de Partidos Perdidos"))
+Categoria = int(input("Ingresar Categoria, 1: Estudiantil, 2: Libre"))
+
+print(NombreEquipo)
+
+
+
+PuntosMaximosPos = (PartidosGanados + PartidosEmpatados + PartidosPerdidos) * 3
+
+PartidosGanados = PartidosGanados * 3
+PartidosPerdidos = PartidosPerdidos * 0
+
+PuntosObtenidos = PartidosGanados + PartidosEmpatados + PartidosPerdidos
+Efectividad = (PuntosObtenidos / PuntosMaximosPos) 
+Efectividad = round(Efectividad,2)
+print(f"Puntos Obtenidos: {PuntosObtenidos}")
+print(f"Efectividad: {Efectividad}")
+
+if Efectividad >= 0.85:
+    print("Excelente rendimiento - Clasificado a Liguilla")
+elif Efectividad >= 0.70:
+    print("Buen rendimiento - En zona de repechaje")
+else: print("Rendimiento bajo - Sin clasificación")
+
+Cuota = 1000 
+if Efectividad >= 0.7 and Categoria == 1:
+    Cuota = (Cuota-200) 
+    print(f"Cuota: \${Cuota}")
+    print("Categoria Estudiantil")
+elif Efectividad >= 0.7 and Categoria == 2:
+    Cuota = (Cuota-100)
+    print(f"Cuota: \${Cuota}")
+    print("Categoria Libre")
+else:
+    print(f"Cuota: \${Cuota}") 
+    if Categoria == 1:
+        print("Estudiantil")
+    else: print("Libre")`
+                },
+                automoviles: {
+                    titulo: "Clasificador y Cotizador de Automóviles",
+                    archivo: "Automoviles.py",
+                    codigo: `año = int(input("Ingresar año"))
+peso = int(input("Ingresar peso en kg"))
+
+
+if año >= 2020 and peso < 1000:
+    print("$500")
+    print("Carro Liviano")
+    print("Año Reciente")
+elif año >= 2020 and peso < 1500:
+    print("650")
+    print("Carro Mediano")
+    print("Año Reciente")
+elif año >= 2020 and peso > 1500:
+    print("800")
+    print("Carro Pesado")
+    print("Año Reciente")
+elif año >= 2010 and peso < 1000:
+    print("400")
+    print("Carro Liviano")
+    print("Año Intermedio")
+elif año >= 2010 and peso < 1500:
+    print("550")
+    print("Carro Mediano")
+    print("Año Intermedio")
+elif año >= 2010 and peso > 1500:
+    print("700")
+    print("Carro Pesado")
+    print("Año Intermedio")
+elif año < 2010 and peso < 1000:
+    print("300")
+    print("Carro Liviano")
+    print("Año Antiguo")
+elif año < 2010 and peso < 1500:
+    print("400")
+    print("Carro Mediano")
+    print("Año Antiguo")
+elif año < 2010 and peso > 1500:
+    print("500")
+    print("Carro Pesado")
+    print("Año Antiguo")`
+                }
+            }
+        };
+
+        // Tabla de debilidades idéntica a POKEMON2.py para el simulador en vivo
+        const POKEMON_WEAKNESSES = {
+            fire: ["water", "ground", "rock"],
+            water: ["electric", "grass"],
+            grass: ["fire", "ice", "poison", "flying", "bug"],
+            electric: ["ground"],
+            psychic: ["bug", "ghost", "dark"],
+            fighting: ["flying", "psychic", "fairy"],
+            normal: ["fighting"],
+            flying: ["electric", "ice", "rock"],
+            poison: ["ground", "psychic"],
+            ground: ["water", "grass", "ice"],
+            rock: ["water", "grass", "fighting", "ground", "steel"],
+            bug: ["fire", "flying", "rock"],
+            ghost: ["ghost", "dark"],
+            dragon: ["ice", "dragon", "fairy"],
+            ice: ["fire", "fighting", "rock", "steel"],
+            steel: ["fire", "fighting", "ground"],
+            dark: ["fighting", "bug", "fairy"],
+            fairy: ["poison", "steel"]
+        };
+
+        // Inicialización al cargar DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initProfilePhoto();
+            renderSkills('all');
+            initTheme();
+            initNavigation();
+            initRevealAnimations();
+            initContactForm();
+            initAIChat();
+        });
+
+        // GESTIÓN DE FOTO DE PERFIL (CARGA LOCAL + PERSISTENCIA EN NAVEGADOR)
+        const DEFAULT_AVATAR_URL = 'https://placehold.co/300x300/1e1b4b/38bdf8?text=RRL';
+
+        function initProfilePhoto() {
+            const uploadInput = document.getElementById('profile-photo-upload');
+            const avatarImg = document.getElementById('profile-avatar-img');
+            const resetBtn = document.getElementById('reset-photo-btn');
+
+            try {
+                const savedPhoto = localStorage.getItem('roberto_profile_photo');
+                if (savedPhoto) {
+                    avatarImg.src = savedPhoto;
+                    resetBtn.classList.remove('hidden');
+                }
+            } catch (e) {
+                // Ignorar si el almacenamiento local está restringido
+            }
+
+            uploadInput.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const dataUrl = event.target.result;
+                    avatarImg.src = dataUrl;
+                    resetBtn.classList.remove('hidden');
+                    try {
+                        localStorage.setItem('roberto_profile_photo', dataUrl);
+                    } catch (err) {
+                        // Imagen muy grande para localStorage, se mantiene en la sesión actual
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function resetProfilePhoto() {
+            const avatarImg = document.getElementById('profile-avatar-img');
+            const resetBtn = document.getElementById('reset-photo-btn');
+            const uploadInput = document.getElementById('profile-photo-upload');
+            avatarImg.src = DEFAULT_AVATAR_URL;
+            uploadInput.value = '';
+            resetBtn.classList.add('hidden');
+            try {
+                localStorage.removeItem('roberto_profile_photo');
+            } catch (e) {}
+        }
+
+        // 2. RENDERIZADO DE HABILIDADES FILTRABLES
+        function renderSkills(category) {
+            const container = document.getElementById('skills-container');
+            const filtered = category === 'all'
+                ? PORTFOLIO_DATA.skills
+                : PORTFOLIO_DATA.skills.filter(s => s.categoria === category);
+
+            container.innerHTML = filtered.map(skill => `
+                <div class="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="font-semibold text-sm text-slate-900 dark:text-white">${skill.nombre}</span>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">${skill.nivel}</p>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400">
+                            ${skill.badge}
+                        </span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full transition-all duration-700" style="width: ${skill.porcentaje}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.skill-filter-btn').forEach(b => {
+                    b.className = 'skill-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer';
+                });
+                btn.className = 'skill-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition-all cursor-pointer';
+                renderSkills(btn.dataset.skillCat);
+            });
+        });
+
+        // Filtros de Proyectos
+        document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.proj-filter-btn').forEach(b => {
+                    b.className = 'proj-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 cursor-pointer';
+                });
+                btn.className = 'proj-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm cursor-pointer';
+
+                document.querySelectorAll('.project-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 3. MODAL DE PROYECTOS (CÓDIGO FUENTE + SIMULADORES INTERACTIVOS)
+        let currentModalCode = '';
+
+        function openProjectModal(projectId) {
+            const modal = document.getElementById('project-modal');
+            const project = PORTFOLIO_DATA.proyectos[projectId];
+            currentModalCode = project.codigo;
+
+            document.getElementById('modal-title').textContent = project.titulo;
+            document.getElementById('modal-subtitle').textContent = `${project.archivo} • Desarrollado en Visual Studio Code`;
+            document.getElementById('modal-code-block').textContent = project.codigo;
+
+            const demoContainer = document.getElementById('modal-demo-view');
+
+            if (projectId === 'pokemon') {
+                demoContainer.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-slate-950 text-slate-100 font-mono text-xs space-y-4 border border-slate-800">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-cyan-400 font-semibold">--- LA POKÉDEX (Simulador Web de POKEMON2.py) ---</span>
+                            <span class="text-slate-400">PokéAPI Live</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="sim-poke-input" value="charizard" placeholder="Escribe nombre o ID (ej. pikachu, 25, gengar)" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-cyan-400">
+                            <button onclick="runPokemonSim()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold cursor-pointer">Consultar PokéAPI</button>
+                        </div>
+                        <div id="sim-poke-output" class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 min-h-[140px] space-y-2 text-slate-300">
+                            <p class="text-slate-400">Presiona <strong>"Consultar PokéAPI"</strong> para ejecutar la lógica de <code class="text-cyan-400">POKEMON2.py</code> en vivo.</p>
+                        </div>
+                    </div>
+                `;
+            } else if (projectId === 'rfc') {
+                demoContainer.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-slate-950 text-slate-100 font-mono text-xs space-y-4 border border-slate-800">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-emerald-400 font-semibold">--- GENERADOR DE RFC (Simulador Web de RFC.py) ---</span>
+                            <span class="text-slate-400">Python String Slicing</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Apellido Paterno</label>
+                                <input type="text" id="sim-rfc-pat" value="Rodriguez" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Apellido Materno</label>
+                                <input type="text" id="sim-rfc-mat" value="Luna" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Nombres</label>
+                                <input type="text" id="sim-rfc-nom" value="Roberto Manuel" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Año (AAAA)</label>
+                                <input type="text" id="sim-rfc-anio" value="2007" maxlength="4" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Mes (MM)</label>
+                                <input type="text" id="sim-rfc-mes" value="05" maxlength="2" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Día (DD)</label>
+                                <input type="text" id="sim-rfc-dia" value="14" maxlength="2" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                        </div>
+                        <button onclick="runRfcSim()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Ejecutar RFC.py</button>
+                        <div id="sim-rfc-output" class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-emerald-300">
+                            Resultado listo para calcular...
+                        </div>
+                    </div>
+                `;
+                runRfcSim();
+            } else if (projectId === 'equipos') {
+                demoContainer.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-slate-950 text-slate-100 font-mono text-xs space-y-4 border border-slate-800">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-amber-400 font-semibold">--- COTIZADOR Y CLASIFICACIÓN DE EQUIPOS ---</span>
+                            <span class="text-slate-400">Cotizador y Clasificacion.py</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Nombre del Equipo</label>
+                                <input type="text" id="sim-eq-nombre" value="Galgos Tec Tijuana" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Categoría</label>
+                                <select id="sim-eq-cat" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                                    <option value="1">1: Estudiantil (Descuento -$200)</option>
+                                    <option value="2">2: Libre (Descuento -$100)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Partidos Ganados</label>
+                                <input type="number" id="sim-eq-g" value="8" min="0" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Partidos Empatados</label>
+                                <input type="number" id="sim-eq-e" value="1" min="0" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Partidos Perdidos</label>
+                                <input type="number" id="sim-eq-p" value="1" min="0" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                        </div>
+                        <button onclick="runEquiposSim()" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold cursor-pointer">Ejecutar Cotizador y Clasificacion.py</button>
+                        <div id="sim-eq-output" class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-amber-200 space-y-1"></div>
+                    </div>
+                `;
+                runEquiposSim();
+            } else if (projectId === 'automoviles') {
+                demoContainer.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-slate-950 text-slate-100 font-mono text-xs space-y-4 border border-slate-800">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-sky-400 font-semibold">--- CLASIFICADOR Y COTIZADOR DE AUTOMÓVILES ---</span>
+                            <span class="text-slate-400">Automoviles.py</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Año del Vehículo</label>
+                                <input type="number" id="sim-auto-anio" value="2022" min="1950" max="2030" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Peso en Kilogramos (kg)</label>
+                                <input type="number" id="sim-auto-peso" value="1350" min="300" max="10000" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+                            </div>
+                        </div>
+                        <button onclick="runAutomovilesSim()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold cursor-pointer">Ejecutar Automoviles.py</button>
+                        <div id="sim-auto-output" class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-sky-200 space-y-1"></div>
+                    </div>
+                `;
+                runAutomovilesSim();
+            }
+
+            switchModalTab('demo');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function switchModalTab(tab) {
+            const demoView = document.getElementById('modal-demo-view');
+            const codeView = document.getElementById('modal-code-view');
+            const demoBtn = document.getElementById('tab-demo-btn');
+            const codeBtn = document.getElementById('tab-code-btn');
+
+            if (tab === 'demo') {
+                demoView.classList.remove('hidden');
+                codeView.classList.add('hidden');
+                demoBtn.className = 'px-4 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 dark:border-cyan-400 text-indigo-600 dark:text-cyan-400 cursor-pointer';
+                codeBtn.className = 'px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer';
+            } else {
+                demoView.classList.add('hidden');
+                codeView.classList.remove('hidden');
+                codeBtn.className = 'px-4 py-2.5 text-xs font-semibold border-b-2 border-indigo-600 dark:border-cyan-400 text-indigo-600 dark:text-cyan-400 cursor-pointer';
+                demoBtn.className = 'px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer';
+            }
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') {
+                closeProjectModal();
+            }
+        });
+
+        function runRfcSim() {
+            const pat = (document.getElementById('sim-rfc-pat').value || 'XX').toUpperCase();
+            const mat = (document.getElementById('sim-rfc-mat').value || 'X').toUpperCase();
+            const nom = (document.getElementById('sim-rfc-nom').value || 'X').toUpperCase();
+            const anio = document.getElementById('sim-rfc-anio').value || '0000';
+            const mes = (document.getElementById('sim-rfc-mes').value || '01').padStart(2, '0');
+            const dia = (document.getElementById('sim-rfc-dia').value || '01').padStart(2, '0');
+
+            const pa = pat.slice(0, 2);
+            const ma = mat.slice(0, 1);
+            const nomb = nom.slice(0, 1);
+            const dig = anio.slice(2);
+            const rfc = pa + ma + nomb + dig + mes + dia;
+
+            document.getElementById('sim-rfc-output').innerHTML = `
+                <div class="space-y-1">
+                    <div><span class="text-slate-400">pa = Paterno[0:2] →</span> <span class="text-white">${pa}</span></div>
+                    <div><span class="text-slate-400">ma = Materno[0] →</span> <span class="text-white">${ma}</span></div>
+                    <div><span class="text-slate-400">nomb = Nombres[0] →</span> <span class="text-white">${nomb}</span></div>
+                    <div class="pt-2 border-t border-slate-800 text-sm">
+                        <span class="text-slate-400">RFC Generado:</span> <strong class="text-emerald-400 text-base tracking-wider">${rfc}</strong>
+                    </div>
+                </div>
+            `;
+        }
+
+        function runEquiposSim() {
+            const nombre = document.getElementById('sim-eq-nombre').value.trim() || 'Equipo Sin Nombre';
+            const g = parseInt(document.getElementById('sim-eq-g').value, 10) || 0;
+            const e = parseInt(document.getElementById('sim-eq-e').value, 10) || 0;
+            const p = parseInt(document.getElementById('sim-eq-p').value, 10) || 0;
+            const cat = parseInt(document.getElementById('sim-eq-cat').value, 10) || 1;
+
+            const puntosMaximosPos = (g + e + p) * 3;
+            const output = document.getElementById('sim-eq-output');
+
+            if (puntosMaximosPos === 0) {
+                output.innerHTML = `<div class="text-rose-400">Error: Ingresa al menos 1 partido jugado para calcular efectividad.</div>`;
+                return;
+            }
+
+            const puntosObtenidos = (g * 3) + e;
+            const efectividad = Math.round((puntosObtenidos / puntosMaximosPos) * 100) / 100;
+
+            let estado = 'Rendimiento bajo - Sin clasificación';
+            let estadoColor = 'text-rose-400';
+            if (efectividad >= 0.85) {
+                estado = 'Excelente rendimiento - Clasificado a Liguilla';
+                estadoColor = 'text-emerald-400';
+            } else if (efectividad >= 0.70) {
+                estado = 'Buen rendimiento - En zona de repechaje';
+                estadoColor = 'text-amber-300';
+            }
+
+            let cuota = 1000;
+            if (efectividad >= 0.7 && cat === 1) {
+                cuota = cuota - 200;
+            } else if (efectividad >= 0.7 && cat === 2) {
+                cuota = cuota - 100;
+            }
+            const catTexto = cat === 1 ? 'Categoria Estudiantil' : 'Categoria Libre';
+
+            output.innerHTML = `
+                <div><span class="text-slate-400">Equipo:</span> <strong class="text-white">${escapeHtml(nombre)}</strong></div>
+                <div><span class="text-slate-400">Puntos Obtenidos:</span> <span class="text-white">${puntosObtenidos} / ${puntosMaximosPos}</span></div>
+                <div><span class="text-slate-400">Efectividad:</span> <span class="text-cyan-300 font-bold">${efectividad.toFixed(2)}</span></div>
+                <div class="${estadoColor} font-semibold pt-1">${estado}</div>
+                <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
+                    <span>Cuota Final: <strong class="text-emerald-400 text-sm">$${cuota}</strong></span>
+                    <span class="text-slate-400">${catTexto}</span>
+                </div>
+            `;
+        }
+
+        function runAutomovilesSim() {
+            const anio = parseInt(document.getElementById('sim-auto-anio').value, 10) || 2020;
+            const peso = parseInt(document.getElementById('sim-auto-peso').value, 10) || 1000;
+            const output = document.getElementById('sim-auto-output');
+
+            let tarifa = '';
+            let tipoPeso = '';
+            let tipoAnio = '';
+
+            if (anio >= 2020 && peso < 1000) {
+                tarifa = '$500'; tipoPeso = 'Carro Liviano'; tipoAnio = 'Año Reciente';
+            } else if (anio >= 2020 && peso < 1500) {
+                tarifa = '$650'; tipoPeso = 'Carro Mediano'; tipoAnio = 'Año Reciente';
+            } else if (anio >= 2020 && peso > 1500) {
+                tarifa = '$800'; tipoPeso = 'Carro Pesado'; tipoAnio = 'Año Reciente';
+            } else if (anio >= 2010 && peso < 1000) {
+                tarifa = '$400'; tipoPeso = 'Carro Liviano'; tipoAnio = 'Año Intermedio';
+            } else if (anio >= 2010 && peso < 1500) {
+                tarifa = '$550'; tipoPeso = 'Carro Mediano'; tipoAnio = 'Año Intermedio';
+            } else if (anio >= 2010 && peso > 1500) {
+                tarifa = '$700'; tipoPeso = 'Carro Pesado'; tipoAnio = 'Año Intermedio';
+            } else if (anio < 2010 && peso < 1000) {
+                tarifa = '$300'; tipoPeso = 'Carro Liviano'; tipoAnio = 'Año Antiguo';
+            } else if (anio < 2010 && peso < 1500) {
+                tarifa = '$400'; tipoPeso = 'Carro Mediano'; tipoAnio = 'Año Antiguo';
+            } else if (anio < 2010 && peso > 1500) {
+                tarifa = '$500'; tipoPeso = 'Carro Pesado'; tipoAnio = 'Año Antiguo';
+            } else {
+                output.innerHTML = `<div class="text-amber-300">Nota en Automoviles.py: El peso exacto de 1500 kg cae fuera de los rangos estrictos (&lt; 1500 y &gt; 1500). Prueba con 1499 o 1501 kg.</div>`;
+                return;
+            }
+
+            output.innerHTML = `
+                <div><span class="text-slate-400">Tarifa Asignada:</span> <strong class="text-emerald-400 text-base">${tarifa}</strong></div>
+                <div><span class="text-slate-400">Clasificación por Peso:</span> <span class="text-white">${tipoPeso} (${peso} kg)</span></div>
+                <div><span class="text-slate-400">Clasificación por Año:</span> <span class="text-sky-300">${tipoAnio} (${anio})</span></div>
+            `;
+        }
+
+        function copiarTexto(texto, btnElement) {
+            const textarea = document.createElement('textarea');
+            textarea.value = texto;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            if (btnElement) {
+                const originalText = btnElement.textContent;
+                btnElement.textContent = '¡Copiado!';
+                setTimeout(() => { btnElement.textContent = originalText; }, 1800);
+            }
+        }
+
+        // Simulador en vivo de POKEMON2.py
+        let lastPokemonData = null;
+
+        async function runPokemonSim() {
+            const query = document.getElementById('sim-poke-input').value.trim().toLowerCase();
+            const output = document.getElementById('sim-poke-output');
+
+            if (!query) {
+                output.innerHTML = `<span class="text-amber-400">Debes escribir un nombre o numero de Pokedex.</span>`;
+                return;
+            }
+
+            output.innerHTML = `<span class="text-cyan-400">Consultando PokéAPI para '${query}'...</span>`;
+
+            try {
+                const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(query)}`);
+                if (!res.ok) {
+                    output.innerHTML = `<span class="text-rose-400">HTTPError 404: No se encontro el Pokemon '${query}'.</span>`;
+                    return;
+                }
+                lastPokemonData = await res.json();
+                renderPokemonMenuOption('all');
+            } catch (err) {
+                output.innerHTML = `<span class="text-rose-400">URLError: No se pudo conectar con PokéAPI.</span>`;
+            }
+        }
+
+        function renderPokemonMenuOption(option) {
+            if (!lastPokemonData) return;
+            const data = lastPokemonData;
+            const output = document.getElementById('sim-poke-output');
+            const misTipos = data.types.map(t => t.type.name);
+            const peso = data.weight / 10;
+            const hpStat = data.stats.find(s => s.stat.name === 'hp')?.base_stat || 'N/A';
+            const juegos = data.game_indices.map(g => g.version.name);
+
+            const debilidadesHtml = misTipos.map(t => {
+                const weak = POKEMON_WEAKNESSES[t] || [];
+                return `<div>• Contra el tipo <span class="text-cyan-300">${t}</span>: [${weak.join(', ')}]</div>`;
+            }).join('');
+
+            const menuButtons = `
+                <div class="flex flex-wrap gap-1.5 pt-2 pb-2 border-y border-slate-800">
+                    <button onclick="renderPokemonMenuOption('all')" class="px-2 py-1 rounded bg-indigo-600/30 hover:bg-indigo-600 text-cyan-200 text-[11px] cursor-pointer">Todo</button>
+                    <button onclick="renderPokemonMenuOption('1')" class="px-2 py-1 rounded bg-slate-800 hover:bg-indigo-600 text-slate-200 text-[11px] cursor-pointer">1. Tipos</button>
+                    <button onclick="renderPokemonMenuOption('2')" class="px-2 py-1 rounded bg-slate-800 hover:bg-indigo-600 text-slate-200 text-[11px] cursor-pointer">2. ID Pokedex</button>
+                    <button onclick="renderPokemonMenuOption('3')" class="px-2 py-1 rounded bg-slate-800 hover:bg-indigo-600 text-slate-200 text-[11px] cursor-pointer">3. Peso</button>
+                    <button onclick="renderPokemonMenuOption('4')" class="px-2 py-1 rounded bg-slate-800 hover:bg-indigo-600 text-slate-200 text-[11px] cursor-pointer">4. Debilidades</button>
+                    <button onclick="renderPokemonMenuOption('5')" class="px-2 py-1 rounded bg-slate-800 hover:bg-indigo-600 text-slate-200 text-[11px] cursor-pointer">5. Juegos</button>
+                    <button onclick="renderPokemonMenuOption('6')" class="px-2 py-1 rounded bg-slate-800 hover:bg-indigo-600 text-slate-200 text-[11px] cursor-pointer">6. Salud HP</button>
+                </div>
+            `;
+
+            let detailHtml = '';
+            if (option === '1') detailHtml = `<div class="text-emerald-300">Tipos del Pokemon: [${misTipos.join(', ')}]</div>`;
+            else if (option === '2') detailHtml = `<div class="text-emerald-300">ID Pokedex: #${data.id}</div>`;
+            else if (option === '3') detailHtml = `<div class="text-emerald-300">Peso: ${peso} kg</div>`;
+            else if (option === '4') detailHtml = `<div class="text-emerald-300">Debilidades del Pokemon:${debilidadesHtml}</div>`;
+            else if (option === '5') detailHtml = `<div class="text-emerald-300">Aparece en (${juegos.length} juegos): ${juegos.length ? juegos.join(', ') : 'No hay juegos registrados.'}</div>`;
+            else if (option === '6') detailHtml = `<div class="text-emerald-300">Salud: ${hpStat} HP</div>`;
+            else {
+                detailHtml = `
+                    <div><span class="text-slate-400">[1] Tipos:</span> [${misTipos.join(', ')}]</div>
+                    <div><span class="text-slate-400">[2] ID Pokédex:</span> #${data.id}</div>
+                    <div><span class="text-slate-400">[3] Peso:</span> ${peso} kg</div>
+                    <div><span class="text-slate-400">[4] Debilidades:</span>${debilidadesHtml}</div>
+                    <div><span class="text-slate-400">[5] Juegos:</span> ${juegos.slice(0, 6).join(', ')}${juegos.length > 6 ? '...' : ''}</div>
+                    <div><span class="text-slate-400">[6] Salud Base:</span> ${hpStat} HP</div>
+                `;
+            }
+
+            output.innerHTML = `
+                <div class="text-emerald-400 font-bold">---------------- LA POKEDEX ----------------</div>
+                <div><span class="text-slate-400">Pokemon:</span> <strong class="text-white capitalize">${data.name}</strong></div>
+                ${menuButtons}
+                <div class="space-y-1 pt-1">${detailHtml}</div>
+            `;
+        }
+
+        function copiarCodigoModal(btnElement) {
+            const targetBtn = btnElement || (typeof event !== 'undefined' ? event.currentTarget : null);
+            copiarTexto(currentModalCode, targetBtn);
+        }
+
+        // 4. DESCARGAR CV REAL DE ROBERTO
+        function descargarCV() {
+            const contenidoCV = `====================================================================
+CURRICULUM VITAE - ROBERTO MANUEL RODRIGUEZ LUNA
+====================================================================
+Edad: 19 años
+Ubicación: Tijuana, Baja California, México
+Correo Institucional / Gmail: l26212425@tectijuana.edu.mx
+Teléfono / WhatsApp: +52 664 569 8096
+Instagram: @robex456 (https://instagram.com/robex456)
+Formación Actual: Estudiante Universitario en Inteligencia Artificial
+                  (TecNM / Instituto Tecnológico de Tijuana)
+Educación Previa: Preparatoria Concluida
+
+PERFIL PROFESIONAL
+--------------------------------------------------------------------
+Estudiante universitario de Inteligencia Artificial en Tijuana, Baja
+California, México, con 3 meses de experiencia desarrollando software
+en Python, conocimientos de scripting en Lua y flujo de trabajo en
+Visual Studio Code. Bilingüe con dominio fluido de inglés hablado y escrito.
+
+HABILIDADES TÉCNICAS E IDIOMAS
+--------------------------------------------------------------------
+- Lenguajes de Programación: Python (3 meses de experiencia), Lua
+- Entorno de Desarrollo (IDE): Visual Studio Code
+- Idiomas: Español (Nativo), Inglés (Fluido hablado y escrito)
+- Desarrollo: Consumo de APIs REST (urllib/JSON), manejo de excepciones,
+  manipulación de cadenas, árboles de decisión y lógica de negocio.
+
+PROYECTOS DESTACADOS EN PYTHON
+--------------------------------------------------------------------
+1. Menú Pokémon API (POKEMON2.py)
+   - Aplicación CLI en Python conectada a PokéAPI para consultar tipos,
+     ID Pokédex, peso en kg, matriz de debilidades elementales,
+     apariciones en videojuegos y salud base (HP) con manejo de errores.
+
+2. Generador de RFC (RFC.py / RFC_2.py)
+   - Herramienta en Python para calcular la clave base del RFC mexicano
+     mediante normalización y slicing de cadenas y fecha de nacimiento.
+
+3. Cotizador y Clasificación de Equipos (Cotizador y Clasificacion.py)
+   - Sistema en Python que calcula efectividad deportiva, clasificación
+     a liguilla o repechaje y descuentos automáticos sobre cuota base
+     según categoría Estudiantil o Libre.
+
+4. Clasificador y Cotizador de Automóviles (Automoviles.py)
+   - Evaluador lógico en Python mediante condicionales anidados que
+     clasifica vehículos por año y peso en kg asignando su tarifa.
+====================================================================`;
+
+            const blob = new Blob([contenidoCV], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'CV_Roberto_Manuel_Rodriguez_Luna.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function toggleTimelineDetails(btn) {
+            const card = btn.closest('div.p-6');
+            const details = card.querySelector('.timeline-details');
+            if (details.classList.contains('hidden')) {
+                details.classList.remove('hidden');
+                btn.textContent = 'Ocultar detalles';
+            } else {
+                details.classList.add('hidden');
+                btn.textContent = 'Ver detalles';
+            }
+        }
+
+        function copiarCorreo(btnElement) {
+            copiarTexto(PORTFOLIO_DATA.correo, btnElement);
+        }
+
+        function initContactForm() {
+            const form = document.getElementById('contact-form');
+            const msgInput = document.getElementById('contact-message');
+            const counter = document.getElementById('char-counter');
+            const feedback = document.getElementById('form-feedback');
+
+            msgInput.addEventListener('input', () => {
+                counter.textContent = `${msgInput.value.length} / 500`;
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('contact-name').value.trim();
+                const email = document.getElementById('contact-email').value.trim();
+                const message = msgInput.value.trim();
+
+                if (!name || !email || !email.includes('@') || !message) {
+                    feedback.className = 'p-3.5 rounded-xl text-xs font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+                    feedback.textContent = 'Por favor completa correctamente tu nombre, un correo válido y tu mensaje.';
+                    feedback.classList.remove('hidden');
+                    return;
+                }
+
+                feedback.className = 'p-3.5 rounded-xl text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
+                feedback.textContent = `¡Gracias ${name}! Tu mensaje ha sido preparado para Roberto Manuel Rodriguez Luna. Pronto se pondrá en contacto contigo.`;
+                feedback.classList.remove('hidden');
+                form.reset();
+                counter.textContent = '0 / 500';
+            });
+        }
+
+        // 6. ASISTENTE VIRTUAL CON IA (GEMINI API + FALLBACK INTELIGENTE LOCAL)
+        let GEMINI_API_KEY = "";
+
+        function toggleAIChat() {
+            const win = document.getElementById('ai-chat-window');
+            if (win.classList.contains('hidden')) {
+                win.classList.remove('hidden');
+                win.classList.add('flex');
+            } else {
+                win.classList.add('hidden');
+                win.classList.remove('flex');
+            }
+        }
+
+        function openAIChat(initialPrompt = null) {
+            const win = document.getElementById('ai-chat-window');
+            win.classList.remove('hidden');
+            win.classList.add('flex');
+            if (initialPrompt) {
+                sendQuickPrompt(initialPrompt);
+            }
+        }
+
+        function closeAIChat() {
+            const win = document.getElementById('ai-chat-window');
+            win.classList.add('hidden');
+            win.classList.remove('flex');
+        }
+
+        function toggleApiKeyInput() {
+            document.getElementById('api-key-panel').classList.toggle('hidden');
+        }
+
+        function saveGeminiKey() {
+            GEMINI_API_KEY = document.getElementById('gemini-api-key-input').value.trim();
+            document.getElementById('api-key-panel').classList.add('hidden');
+            appendAIMessage('Clave API de Gemini configurada correctamente. ¡Listo para responder con modelo en la nube!');
+        }
+
+        function sendQuickPrompt(text) {
+            document.getElementById('ai-input').value = text;
+            handleAIChatSubmit(new Event('submit'));
+        }
+
+        function appendUserMessage(text) {
+            const box = document.getElementById('ai-messages');
+            const div = document.createElement('div');
+            div.className = 'flex justify-end';
+            div.innerHTML = `<div class="p-3 rounded-2xl rounded-tr-none bg-indigo-600 text-white max-w-[85%] shadow-sm">${escapeHtml(text)}</div>`;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function appendAIMessage(text) {
+            const box = document.getElementById('ai-messages');
+            const div = document.createElement('div');
+            div.className = 'flex items-start gap-2.5';
+            div.innerHTML = `
+                <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                </div>
+                <div class="p-3 rounded-2xl rounded-tl-none bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 max-w-[85%] shadow-sm leading-relaxed">${text}</div>
+            `;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            lucide.createIcons();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function generateLocalAIResponse(query) {
+            const q = query.toLowerCase();
+            const isEnglish = q.includes('english') || q.includes('who is') || q.includes('skills') || q.includes('projects') || q.includes('about') || q.includes('contact');
+
+            if (isEnglish) {
+                return `<strong>Roberto Manuel Rodriguez Luna</strong> is a 19-year-old university student in <strong>Artificial Intelligence</strong> in <strong>Tijuana, Baja California, Mexico</strong> (<code class="font-mono text-xs">l26212425@tectijuana.edu.mx</code>). He has <strong>3 months of experience programming in Python</strong>, also codes in <strong>Lua</strong>, uses <strong>Visual Studio Code</strong>, and speaks and writes <strong>fluent English</strong>. His 4 featured Python projects are: <em>Menú Pokémon API</em>, <em>Generador de RFC</em>, <em>Cotizador y Clasificación de Equipos</em>, and <em>Clasificador de Automóviles</em>. Reach him at <strong>664 569 8096</strong> or <strong>@robex456</strong>.`;
+            }
+            if (q.includes('contacto') || q.includes('correo') || q.includes('gmail') || q.includes('mail') || q.includes('insta') || q.includes('numero') || q.includes('número') || q.includes('telefono') || q.includes('teléfono') || q.includes('whatsapp') || q.includes('tijuana') || q.includes('donde')) {
+                return `<strong>Roberto Manuel Rodriguez Luna</strong> vive en <strong>Tijuana, Baja California, México</strong>. Su correo es <strong>l26212425@tectijuana.edu.mx</strong>, su teléfono/WhatsApp es <strong>664 569 8096</strong>, y su Instagram es <strong>@robex456</strong> (<a href="https://instagram.com/robex456" target="_blank" class="underline text-indigo-500 dark:text-cyan-400">instagram.com/robex456</a>).`;
+            }
+            if (q.includes('equipo') || q.includes('cotizador') || q.includes('liguilla')) {
+                return `El proyecto <strong>Cotizador y Clasificación de Equipos (Cotizador y Clasificacion.py)</strong> calcula los puntos obtenidos y la efectividad de un equipo deportivo (<code class="font-mono text-xs">round(Efectividad, 2)</code>), determina si clasifica a Liguilla (&ge;0.85) o Repechaje (&ge;0.70) y aplica descuentos sobre la cuota base de $1000 según sea categoría Estudiantil (-$200) o Libre (-$100).`;
+            }
+            if (q.includes('auto') || q.includes('carro') || q.includes('vehiculo') || q.includes('vehículo')) {
+                return `El proyecto <strong>Clasificador y Cotizador de Automóviles (Automoviles.py)</strong> utiliza condicionales anidados en Python para clasificar vehículos según su año (Reciente &ge;2020, Intermedio &ge;2010, Antiguo &lt;2010) y su peso en kg (Liviano, Mediano, Pesado), determinando tarifas entre $300 y $800.`;
+            }
+            if (q.includes('pokemon') || q.includes('api')) {
+                return `El proyecto <strong>Menú Pokémon API (POKEMON2.py)</strong> fue desarrollado por Roberto en Python usando Visual Studio Code. Consulta datos de PokéAPI mediante <code class="font-mono text-xs">obtener_datos_pokemon</code>, maneja errores de red (<code class="font-mono text-xs">HTTPError</code> 404 y <code class="font-mono text-xs">URLError</code>) y ofrece un menú interactivo para ver tipos, ID, peso en kg, debilidades mapeadas por diccionario, videojuegos y HP base.`;
+            }
+            if (q.includes('rfc')) {
+                return `El <strong>Generador de RFC (RFC.py / RFC_2.py)</strong> toma el apellido paterno, apellido materno, nombres y fecha de nacimiento del usuario en Python, extrayendo las iniciales y los últimos dos dígitos del año mediante slicing de cadenas (<code class="font-mono text-xs">Paterno[0:2]</code>, <code class="font-mono text-xs">año[2:]</code>) para formar la clave base del RFC.`;
+            }
+            if (q.includes('habilidad') || q.includes('lenguaje') || q.includes('python') || q.includes('lua') || q.includes('ingles') || q.includes('inglés') || q.includes('code')) {
+                return `Roberto cuenta con <strong>3 meses de experiencia en Python</strong>, sabe programar en <strong>Lua</strong>, utiliza <strong>Visual Studio Code</strong> como IDE principal y habla y escribe <strong>inglés de forma fluida</strong>.`;
+            }
+            return `<strong>Roberto Manuel Rodriguez Luna</strong> tiene <strong>19 años</strong>, vive en <strong>Tijuana, Baja California, México</strong>, concluyó la preparatoria y actualmente estudia la carrera universitaria en <strong>Inteligencia Artificial</strong>. Cuenta con <strong>3 meses de experiencia en Python</strong> y 4 proyectos destacados (<em>Pokédex API, Generador RFC, Cotizador de Equipos y Clasificador de Automóviles</em>). Puedes contactarlo en <strong>l26212425@tectijuana.edu.mx</strong>, al <strong>664 569 8096</strong> o en Instagram como <strong>@robex456</strong>.`;
+        }
+
+        async function handleAIChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-input');
+            const prompt = input.value.trim();
+            if (!prompt) return;
+
+            appendUserMessage(prompt);
+            input.value = '';
+
+            const systemPrompt = `Eres el asistente virtual oficial del portafolio de ${PORTFOLIO_DATA.nombreCompleto}. Datos exactos: Tiene ${PORTFOLIO_DATA.edad} años, vive en ${PORTFOLIO_DATA.ubicacion}, completó la preparatoria y actualmente cursa la universidad en Inteligencia Artificial (TecNM / Instituto Tecnológico de Tijuana, matrícula l26212425). Tiene 3 meses de experiencia en Python, sabe programar en Lua, utiliza Visual Studio Code como IDE y habla y escribe inglés fluido. Contacto: correo ${PORTFOLIO_DATA.correo}, teléfono/WhatsApp ${PORTFOLIO_DATA.telefono} e Instagram ${PORTFOLIO_DATA.instagram} (${PORTFOLIO_DATA.instagramUrl}). Sus 4 proyectos destacados en Python son: 1) Menú Pokémon API (POKEMON2.py); 2) Generador de RFC (RFC.py / RFC_2.py); 3) Cotizador y Clasificación de Equipos (Cotizador y Clasificacion.py); 4) Clasificador y Cotizador de Automóviles (Automoviles.py). Responde de forma amable, concisa y precisa en el idioma en que te pregunten (español o inglés).`;
+
+            try {
+                const apiKey = GEMINI_API_KEY || "";
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `${systemPrompt}\n\nPregunta del visitante: ${prompt}` }] }]
+                    })
+                });
+                if (!response.ok) throw new Error('API fallback');
+                const data = await response.json();
+                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || generateLocalAIResponse(prompt);
+                appendAIMessage(reply.replace(/\n/g, '<br>'));
+            } catch (err) {
+                appendAIMessage(generateLocalAIResponse(prompt));
+            }
+        }
+
+        function initAIChat() {
+            document.getElementById('ai-chat-form').addEventListener('submit', handleAIChatSubmit);
+        }
+
+        // 7. TEMA DARK / LIGHT MODE Y NAVEGACIÓN SCROLLSPY
+        function initTheme() {
+            const toggle = document.getElementById('theme-toggle');
+            toggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+            });
+        }
+
+        function initNavigation() {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = 'acerca';
+                sections.forEach(sec => {
+                    const top = sec.offsetTop - 140;
+                    if (window.scrollY >= top) {
+                        current = sec.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    if (link.dataset.section === current) {
+                        link.className = 'nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all text-indigo-600 dark:text-cyan-400 bg-indigo-50 dark:bg-indigo-500/10';
+                    } else {
+                        link.className = 'nav-link px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-all';
+                    }
+                });
+            });
+        }
+
+        function initRevealAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+</html>
